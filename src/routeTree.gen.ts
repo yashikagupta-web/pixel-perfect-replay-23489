@@ -19,6 +19,8 @@ import { Route as MyLearningRouteImport } from './routes/my-learning'
 import { Route as PlaygroundRouteImport } from './routes/playground'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as ApiJavaRouteImport } from './routes/api/java'
+import { Route as ApiTutorRouteImport } from './routes/api/tutor'
 import { Route as LearnIndexRouteImport } from './routes/learn.index'
 import { Route as LearnLessonIdRouteImport } from './routes/learn.$lessonId'
 
@@ -72,6 +74,16 @@ const SettingsRoute = SettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiJavaRoute = ApiJavaRouteImport.update({
+  id: '/api/java',
+  path: '/api/java',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTutorRoute = ApiTutorRouteImport.update({
+  id: '/api/tutor',
+  path: '/api/tutor',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnIndexRoute = LearnIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -94,6 +106,8 @@ export interface FileRoutesByFullPath {
   '/playground': typeof PlaygroundRoute
   '/projects': typeof ProjectsRoute
   '/settings': typeof SettingsRoute
+  '/api/java': typeof ApiJavaRoute
+  '/api/tutor': typeof ApiTutorRoute
   '/learn/$lessonId': typeof LearnLessonIdRoute
   '/learn/': typeof LearnIndexRoute
 }
@@ -107,6 +121,8 @@ export interface FileRoutesByTo {
   '/playground': typeof PlaygroundRoute
   '/projects': typeof ProjectsRoute
   '/settings': typeof SettingsRoute
+  '/api/java': typeof ApiJavaRoute
+  '/api/tutor': typeof ApiTutorRoute
   '/learn/$lessonId': typeof LearnLessonIdRoute
   '/learn': typeof LearnIndexRoute
 }
@@ -122,6 +138,8 @@ export interface FileRoutesById {
   '/playground': typeof PlaygroundRoute
   '/projects': typeof ProjectsRoute
   '/settings': typeof SettingsRoute
+  '/api/java': typeof ApiJavaRoute
+  '/api/tutor': typeof ApiTutorRoute
   '/learn/$lessonId': typeof LearnLessonIdRoute
   '/learn/': typeof LearnIndexRoute
 }
@@ -138,6 +156,8 @@ export interface FileRouteTypes {
     | '/playground'
     | '/projects'
     | '/settings'
+    | '/api/java'
+    | '/api/tutor'
     | '/learn/$lessonId'
     | '/learn/'
   fileRoutesByTo: FileRoutesByTo
@@ -151,6 +171,8 @@ export interface FileRouteTypes {
     | '/playground'
     | '/projects'
     | '/settings'
+    | '/api/java'
+    | '/api/tutor'
     | '/learn/$lessonId'
     | '/learn'
   id:
@@ -165,6 +187,8 @@ export interface FileRouteTypes {
     | '/playground'
     | '/projects'
     | '/settings'
+    | '/api/java'
+    | '/api/tutor'
     | '/learn/$lessonId'
     | '/learn/'
   fileRoutesById: FileRoutesById
@@ -180,6 +204,8 @@ export interface RootRouteChildren {
   PlaygroundRoute: typeof PlaygroundRoute
   ProjectsRoute: typeof ProjectsRoute
   SettingsRoute: typeof SettingsRoute
+  ApiJavaRoute: typeof ApiJavaRoute
+  ApiTutorRoute: typeof ApiTutorRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -254,6 +280,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/java': {
+      id: '/api/java'
+      path: '/api/java'
+      fullPath: '/api/java'
+      preLoaderRoute: typeof ApiJavaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/tutor': {
+      id: '/api/tutor'
+      path: '/api/tutor'
+      fullPath: '/api/tutor'
+      preLoaderRoute: typeof ApiTutorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn/': {
       id: '/learn/'
       path: '/'
@@ -294,6 +334,8 @@ const rootRouteChildren: RootRouteChildren = {
   PlaygroundRoute: PlaygroundRoute,
   ProjectsRoute: ProjectsRoute,
   SettingsRoute: SettingsRoute,
+  ApiJavaRoute: ApiJavaRoute,
+  ApiTutorRoute: ApiTutorRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

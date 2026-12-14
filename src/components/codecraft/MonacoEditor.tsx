@@ -1,4 +1,7 @@
 import Editor, { type BeforeMount } from "@monaco-editor/react";
+import { useCallback, useEffect, useRef } from "react";
+import type { editor } from "monaco-editor";
+import type { Monaco } from "@monaco-editor/react";
 
 import type { CodeEditorProps } from "./CodeEditor";
 
@@ -26,7 +29,22 @@ const beforeMount: BeforeMount = (monaco) => {
   });
 };
 
-export default function MonacoEditor({ value, onChange, readOnly, fontSize = 14, height = "100%" }: CodeEditorProps) {
+export default function MonacoEditor({ value, onChange, readOnly, fontSize = 14, height = "100%", diagnostics = [] }: CodeEditorProps) {
+  const instance = useRef<editor.IStandaloneCodeEditor | null>(null);
+  const api = useRef<Monaco | null>(null);
+  const mark = useCallback(() => {
+    const model = instance.current?.getModel();
+    const monaco = api.current;
+    if (!model || !monaco) return;
+    monaco.editor.setModelMarkers(model, "codecraft-java", diagnostics.flatMap((d) => {
+      if (d.line === null || d.file !== "Main.java" || d.line > model.getLineCount()) return [];
+      const startColumn = d.column ?? 1;
+      return [{ severity: monaco.MarkerSeverity.Error, message: `${d.errorType}: ${d.rawMessage}`,
+        startLineNumber: d.line, endLineNumber: d.line, startColumn,
+        endColumn: d.column === null ? model.getLineMaxColumn(d.line) : Math.min(startColumn + 1, model.getLineMaxColumn(d.line)) }];
+    }));
+  }, [diagnostics]);
+  useEffect(mark, [mark, value]);
   return (
     <Editor
       height={height}
@@ -34,6 +52,7 @@ export default function MonacoEditor({ value, onChange, readOnly, fontSize = 14,
       value={value}
       theme="codecraft"
       beforeMount={beforeMount}
+      onMount={(editor, monaco) => { instance.current = editor; api.current = monaco; mark(); }}
       onChange={(v) => onChange?.(v ?? "")}
       loading={<span className="font-mono text-xs text-subtle">Loading editor…</span>}
       options={{

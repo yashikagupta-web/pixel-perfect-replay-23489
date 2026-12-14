@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { CodeEditor } from "@/components/codecraft/CodeEditor";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { runJava, type RunResult } from "@/lib/java-runner";
+import type { ExecutionResult } from "@/lib/playground-contracts";
 import { useActiveTimeTracker } from "@/lib/progress";
 import { DEFAULT_CODE, useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
@@ -50,15 +50,28 @@ function Playground() {
   const setCode = useStore((s) => s.setPlaygroundCode);
   const fontSize = useStore((s) => s.settings.editorFontSize);
   useActiveTimeTracker();
-  const [result, setResult] = useState<RunResult | null>(null);
+  const [result, setResult] = useState<{ source: string; data: ExecutionResult } | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [stdin, setStdin] = useState("");
   const [running, setRunning] = useState(false);
 
-  const run = () => {
+  const run = async () => {
     setRunning(true);
-    setTimeout(() => {
-      setResult(runJava(code));
-      setRunning(false);
-    }, 350);
+    setError(null);
+    setResult(null);
+    const source = code;
+    try {
+      const response = await fetch("/api/java", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: source, stdin }) });
+      if (!response.ok) {
+        const text = await response.text();
+        try { const body = JSON.parse(text); setError(typeof body.message === "string" ? body.message : "Java execution is unavailable."); }
+        catch { setError(text || "Java execution is unavailable."); }
+        return;
+      }
+      const data: ExecutionResult = await response.json();
+      setResult({ source, data });
+    } catch { setError("Unable to reach Java execution. Your code is unchanged."); }
+    finally { setRunning(false); }
   };
 
   return (
@@ -97,7 +110,7 @@ function Playground() {
           </div>
         </div>
         <div className="min-h-0 flex-1 bg-canvas">
-          <CodeEditor value={code} onChange={setCode} fontSize={fontSize} />
+          <CodeEditor value={code} onChange={setCode} fontSize={fontSize} diagnostics={result?.source === code ? result.data.diagnostics : []} />
         </div>
       </section>
 
@@ -106,8 +119,8 @@ function Playground() {
           <Terminal className="size-4 text-primary" />
           <span className="text-sm font-semibold">Console</span>
           {result && (
-            <span className={cn("ml-2 text-xs", result.ok ? "text-success" : "text-destructive")}>
-              {result.ok ? `Finished in ${result.ms}ms` : "Compilation failed"}
+            <span className={cn("ml-2 text-xs", result.data.status === "success" ? "text-success" : "text-destructive")}>
+              {result.data.status === "success" ? "Execution finished" : result.data.status === "compilation-error" ? "Compilation failed" : result.data.status === "runtime-error" ? "Runtime exception" : "Execution failed"}
             </span>
           )}
           <Button variant="ghost" size="icon-sm" className="ml-auto" aria-label="Clear console" onClick={() => setResult(null)}>
@@ -115,24 +128,26 @@ function Playground() {
           </Button>
         </div>
         <div className="flex-1 overflow-auto bg-canvas p-4 font-mono text-[13px] leading-relaxed sm:p-6" aria-live="polite">
-          {!result && !running && <p className="text-subtle">Press Run to execute Main.java. Output appears here.</p>}
-          {running && <p className="text-subtle">$ javac Main.java && java Main</p>}
+          {!result && !running && !error && <p className="text-subtle">Press Run to execute Main.java. Output appears here.</p>}
+          {error && <p role="alert" className="text-destructive">{error}</p>}
+          {running && <p className="text-subtle">Compiling and executing with JDoodle…</p>}
           {result && !running && (
             <>
-              <p className="mb-2 text-subtle">$ java Main</p>
-              {result.output.map((line, i) => (
-                <p key={i} className="whitespace-pre-wrap text-foreground">
-                  {line}
-                </p>
-              ))}
-              {result.error && <p className="mt-2 whitespace-pre-wrap text-destructive">{result.error}</p>}
-              {result.ok && result.output.length === 0 && <p className="text-subtle">(no output)</p>}
+              {result.source !== code && <p className="mb-2 text-warning">Results are for the previous submission. Run again after editing.</p>}
+              {result.data.compilationOutput.trim() && <><p className="text-subtle">Compilation output</p><pre className="whitespace-pre-wrap text-destructive">{result.data.compilationOutput}</pre></>}
+              {result.data.runtimeOutput && <><p className="text-subtle">Runtime output (combined stdout / stderr)</p><pre className="whitespace-pre-wrap">{result.data.runtimeOutput}</pre></>}
+              {result.data.message && <p className="text-destructive">{result.data.message}</p>}
+              {result.data.status === "success" && !result.data.runtimeOutput.trim() && <p className="text-subtle">(no output)</p>}
+              {result.data.diagnostics.map((d, i) => <p key={i} className="mt-3 text-destructive">{d.errorType} · {d.line === null ? "Source location unavailable" : `Line ${d.line}${d.column ? `, column ${d.column}` : ""}`}</p>)}
             </>
           )}
         </div>
         <p className="border-t border-border px-4 py-2.5 text-[11px] text-subtle sm:px-6">
-          Preview runner: supports variables, strings, arithmetic and print statements inside main().
+          JDoodle · Java 21. Output may combine standard output and standard error.
         </p>
+        <label className="border-t border-border px-4 py-3 text-xs text-muted-foreground">Standard input (optional)
+          <textarea aria-label="Standard input" value={stdin} onChange={(e) => setStdin(e.target.value)} maxLength={10000} className="mt-2 w-full rounded-btn border border-border bg-canvas p-2 font-mono text-foreground" rows={3} placeholder="Input for Scanner / System.in" />
+        </label>
       </section>
     </div>
   );

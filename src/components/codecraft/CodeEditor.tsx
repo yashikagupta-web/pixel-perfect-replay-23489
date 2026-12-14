@@ -1,5 +1,6 @@
 import { ClientOnly } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
+import type { CodeDiagnostic } from "@/lib/diagnostics";
 
 const MonacoEditor = lazy(() => import("./MonacoEditor"));
 
@@ -9,6 +10,7 @@ export interface CodeEditorProps {
   readOnly?: boolean;
   fontSize?: number;
   height?: string;
+  diagnostics?: CodeDiagnostic[];
 }
 
 function EditorFallback({ value, height = "100%" }: { value: string; height?: string | undefined }) {
