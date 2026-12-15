@@ -56,6 +56,7 @@ export default function MonacoEditor({ value, onChange, readOnly, fontSize = 14,
       onChange={(v) => onChange?.(v ?? "")}
       loading={<span className="font-mono text-xs text-subtle">Loading editor…</span>}
       options={{
+        ariaLabel: "Java source code",
         readOnly: readOnly ?? false,
         fontSize,
         fontFamily: "'JetBrains Mono', monospace",

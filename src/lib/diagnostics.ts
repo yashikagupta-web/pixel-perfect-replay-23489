@@ -16,7 +16,13 @@ function sourceLine(file: string | null, value: string | undefined, source: stri
 // javac expands tabs to eight-column stops when rendering a caret.
 function caretColumn(source: string, snippet: string | undefined, pointer: string | undefined): number | null {
   if (!snippet || !pointer || !/^\s*\^\s*$/.test(pointer)) return null;
-  const target = pointer.indexOf("^");
+  const expanded = (text: string) => {
+    let result = "";
+    for (const ch of text) result += ch === "\t" ? " ".repeat(8 - (result.length % 8)) : ch;
+    return result;
+  };
+  if (expanded(snippet).trimEnd() !== expanded(source).trimEnd()) return null;
+  const target = expanded(pointer.slice(0, pointer.indexOf("^"))).length;
   let width = 0;
   for (let i = 0; i <= source.length; i++) {
     if (width === target) return i + 1;

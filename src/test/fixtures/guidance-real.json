@@ -1,0 +1,153 @@
+[
+  {
+    "type": "progress",
+    "characters": 0
+  },
+  {
+    "type": "progress",
+    "characters": 2
+  },
+  {
+    "type": "progress",
+    "characters": 7
+  },
+  {
+    "type": "progress",
+    "characters": 10
+  },
+  {
+    "type": "progress",
+    "characters": 12
+  },
+  {
+    "type": "progress",
+    "characters": 17
+  },
+  {
+    "type": "progress",
+    "characters": 22
+  },
+  {
+    "type": "progress",
+    "characters": 27
+  },
+  {
+    "type": "progress",
+    "characters": 29
+  },
+  {
+    "type": "progress",
+    "characters": 30
+  },
+  {
+    "type": "progress",
+    "characters": 32
+  },
+  {
+    "type": "progress",
+    "characters": 34
+  },
+  {
+    "type": "progress",
+    "characters": 43
+  },
+  {
+    "type": "progress",
+    "characters": 46
+  },
+  {
+    "type": "progress",
+    "characters": 49
+  },
+  {
+    "type": "progress",
+    "characters": 58
+  },
+  {
+    "type": "progress",
+    "characters": 67
+  },
+  {
+    "type": "progress",
+    "characters": 73
+  },
+  {
+    "type": "progress",
+    "characters": 82
+  },
+  {
+    "type": "progress",
+    "characters": 90
+  },
+  {
+    "type": "progress",
+    "characters": 97
+  },
+  {
+    "type": "progress",
+    "characters": 110
+  },
+  {
+    "type": "progress",
+    "characters": 116
+  },
+  {
+    "type": "progress",
+    "characters": 121
+  },
+  {
+    "type": "progress",
+    "characters": 132
+  },
+  {
+    "type": "progress",
+    "characters": 148
+  },
+  {
+    "type": "progress",
+    "characters": 164
+  },
+  {
+    "type": "progress",
+    "characters": 178
+  },
+  {
+    "type": "progress",
+    "characters": 198
+  },
+  {
+    "type": "progress",
+    "characters": 211
+  },
+  {
+    "type": "progress",
+    "characters": 226
+  },
+  {
+    "type": "progress",
+    "characters": 246
+  },
+  {
+    "type": "progress",
+    "characters": 267
+  },
+  {
+    "type": "progress",
+    "characters": 294
+  },
+  {
+    "type": "progress",
+    "characters": 302
+  },
+  {
+    "type": "result",
+    "data": [
+      {
+        "diagnosticIndex": 0,
+        "explanation": "The compiler expected a semicolon at the end of the statement on line 4.",
+        "cause": "The call System.out.println(\"hello\") is missing its terminating semicolon.",
+        "correction": "Add a semicolon after the closing parenthesis: System.out.println(\"hello\");"
+      }
+    ]
+  }
+]

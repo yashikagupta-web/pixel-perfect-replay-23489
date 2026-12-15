@@ -1,0 +1,293 @@
+[
+  {
+    "type": "progress",
+    "characters": 0
+  },
+  {
+    "type": "progress",
+    "characters": 2
+  },
+  {
+    "type": "progress",
+    "characters": 7
+  },
+  {
+    "type": "progress",
+    "characters": 10
+  },
+  {
+    "type": "progress",
+    "characters": 13
+  },
+  {
+    "type": "progress",
+    "characters": 17
+  },
+  {
+    "type": "progress",
+    "characters": 26
+  },
+  {
+    "type": "progress",
+    "characters": 31
+  },
+  {
+    "type": "progress",
+    "characters": 32
+  },
+  {
+    "type": "progress",
+    "characters": 33
+  },
+  {
+    "type": "progress",
+    "characters": 41
+  },
+  {
+    "type": "progress",
+    "characters": 42
+  },
+  {
+    "type": "progress",
+    "characters": 43
+  },
+  {
+    "type": "progress",
+    "characters": 46
+  },
+  {
+    "type": "progress",
+    "characters": 53
+  },
+  {
+    "type": "progress",
+    "characters": 56
+  },
+  {
+    "type": "progress",
+    "characters": 59
+  },
+  {
+    "type": "progress",
+    "characters": 72
+  },
+  {
+    "type": "progress",
+    "characters": 85
+  },
+  {
+    "type": "progress",
+    "characters": 87
+  },
+  {
+    "type": "progress",
+    "characters": 96
+  },
+  {
+    "type": "progress",
+    "characters": 101
+  },
+  {
+    "type": "progress",
+    "characters": 114
+  },
+  {
+    "type": "progress",
+    "characters": 121
+  },
+  {
+    "type": "progress",
+    "characters": 125
+  },
+  {
+    "type": "progress",
+    "characters": 137
+  },
+  {
+    "type": "progress",
+    "characters": 152
+  },
+  {
+    "type": "progress",
+    "characters": 164
+  },
+  {
+    "type": "progress",
+    "characters": 177
+  },
+  {
+    "type": "progress",
+    "characters": 182
+  },
+  {
+    "type": "progress",
+    "characters": 202
+  },
+  {
+    "type": "progress",
+    "characters": 207
+  },
+  {
+    "type": "progress",
+    "characters": 223
+  },
+  {
+    "type": "progress",
+    "characters": 250
+  },
+  {
+    "type": "progress",
+    "characters": 269
+  },
+  {
+    "type": "progress",
+    "characters": 285
+  },
+  {
+    "type": "progress",
+    "characters": 321
+  },
+  {
+    "type": "progress",
+    "characters": 334
+  },
+  {
+    "type": "progress",
+    "characters": 347
+  },
+  {
+    "type": "progress",
+    "characters": 379
+  },
+  {
+    "type": "progress",
+    "characters": 407
+  },
+  {
+    "type": "progress",
+    "characters": 408
+  },
+  {
+    "type": "progress",
+    "characters": 430
+  },
+  {
+    "type": "progress",
+    "characters": 449
+  },
+  {
+    "type": "progress",
+    "characters": 456
+  },
+  {
+    "type": "progress",
+    "characters": 488
+  },
+  {
+    "type": "progress",
+    "characters": 512
+  },
+  {
+    "type": "progress",
+    "characters": 548
+  },
+  {
+    "type": "progress",
+    "characters": 557
+  },
+  {
+    "type": "progress",
+    "characters": 573
+  },
+  {
+    "type": "progress",
+    "characters": 602
+  },
+  {
+    "type": "progress",
+    "characters": 613
+  },
+  {
+    "type": "progress",
+    "characters": 631
+  },
+  {
+    "type": "progress",
+    "characters": 646
+  },
+  {
+    "type": "progress",
+    "characters": 693
+  },
+  {
+    "type": "progress",
+    "characters": 699
+  },
+  {
+    "type": "progress",
+    "characters": 758
+  },
+  {
+    "type": "progress",
+    "characters": 763
+  },
+  {
+    "type": "progress",
+    "characters": 799
+  },
+  {
+    "type": "progress",
+    "characters": 810
+  },
+  {
+    "type": "progress",
+    "characters": 851
+  },
+  {
+    "type": "progress",
+    "characters": 886
+  },
+  {
+    "type": "progress",
+    "characters": 899
+  },
+  {
+    "type": "progress",
+    "characters": 925
+  },
+  {
+    "type": "progress",
+    "characters": 988
+  },
+  {
+    "type": "progress",
+    "characters": 995
+  },
+  {
+    "type": "result",
+    "data": {
+      "title": "Sum the integers from 1 through 5",
+      "summary": "The program adds the integers 1 through 5 and prints their total, 15. It does not read any input.",
+      "steps": [
+        {
+          "explanation": "1. Execution begins in main(String[] args). The command-line arguments are not used."
+        },
+        {
+          "explanation": "2. Initialize the integer variable sum to 0."
+        },
+        {
+          "explanation": "3. Initialize the loop variable i to 1. Before each iteration, check whether i <= 5; if false, exit the loop."
+        },
+        {
+          "explanation": "4. During each iteration, add i to sum using sum += i, then increment i by 1. For i values 1, 2, 3, 4, and 5, the running totals become 1, 3, 6, 10, and 15."
+        },
+        {
+          "explanation": "5. After i becomes 6, the condition is false. Call System.out.println(sum) to print 15 followed by a newline, then main ends."
+        }
+      ],
+      "timeComplexity": "O(1): the loop always performs exactly five iterations, independent of input size.",
+      "spaceComplexity": "O(1) extra space: only the fixed-size integer variables sum and i are used.",
+      "limitations": null
+    }
+  }
+]

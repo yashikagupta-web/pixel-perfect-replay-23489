@@ -31,8 +31,10 @@ use the editor.
 
 ## Project rules
 
-- CodeCraft is frontend-only for now: all learner progress lives in one persisted Zustand store (`src/lib/store.ts`, `skipHydration` + rehydrate in `__root`) so SSR output never mismatches.
+- Learner progress lives in one persisted Zustand store (`src/lib/store.ts`, `skipHydration` + rehydrate in `__root`) so SSR output never mismatches; playground services do not replace this progress store.
 - Course content (modules, lessons, challenges, projects) is static typed data under `src/data/`; pages read from it, never hardcode lists, so search and progress stay in sync.
 - The app shell (sidebar, top bar, right panel) is rendered once in `__root.tsx` via `AppShell`; the right panel's route list lives in `AppShell` so pages don't toggle it themselves.
 - Monaco is loaded only in the browser through `CodeEditor` (ClientOnly + lazy) because it touches `window` during import.
-- The playground runner is an in-browser preview interpreter (`src/lib/java-runner.ts`), not a real JVM; keep its limits stated in the UI.
+- Playground execution goes through `src/routes/api/java.ts` and `src/lib/jdoodle.server.ts`; compile-only then execute preserves failure stages, and credentials remain server-only. The legacy preview interpreter is not the playground engine.
+- Java diagnostics in `src/lib/diagnostics.ts` preserve original source coordinates and derive locations only from compiler/stack evidence; AI guidance never overrides these locations.
+- Playground tutoring uses a bounded, same-origin streaming app API and the AI Gateway SDK in `tutor.server.ts`; validate structured results and never automatically replay generation failures.

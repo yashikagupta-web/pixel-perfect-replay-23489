@@ -1,0 +1,226 @@
+{
+  "correct": {
+    "source": "public class Main {\n public static void main(String[] args) {\n  System.out.println(\"CodeCraft verified\");\n }\n}",
+    "result": {
+      "status": "success",
+      "compilationOutput": "\n\n",
+      "runtimeOutput": "CodeCraft verified",
+      "diagnostics": [],
+      "cpuTime": "0.01",
+      "memory": "37816",
+      "message": null
+    }
+  },
+  "syntax": {
+    "source": "public class Main {\n\n public static void main(String[] args) {\n  System.out.println(\"hello\")\n }\n}",
+    "result": {
+      "status": "compilation-error",
+      "compilationOutput": "\n\nMain.java:4: error: ';' expected\n  System.out.println(\"hello\")\n                             ^\n1 error\n",
+      "runtimeOutput": "",
+      "diagnostics": [
+        {
+          "stage": "compilation",
+          "errorType": "Syntax error",
+          "file": "Main.java",
+          "line": 4,
+          "column": 30,
+          "rawMessage": "Main.java:4: error: ';' expected\n  System.out.println(\"hello\")\n                             ^"
+        }
+      ],
+      "cpuTime": null,
+      "memory": null,
+      "message": null
+    }
+  },
+  "symbol": {
+    "source": "public class Main {\n public static void main(String[] args) {\n  System.out.println(missing);\n }\n}",
+    "result": {
+      "status": "compilation-error",
+      "compilationOutput": "\n\nMain.java:3: error: cannot find symbol\n  System.out.println(missing);\n                     ^\n  symbol:   variable missing\n  location: class Main\n1 error\n",
+      "runtimeOutput": "",
+      "diagnostics": [
+        {
+          "stage": "compilation",
+          "errorType": "Symbol resolution error",
+          "file": "Main.java",
+          "line": 3,
+          "column": 22,
+          "rawMessage": "Main.java:3: error: cannot find symbol\n  System.out.println(missing);\n                     ^\n  symbol:   variable missing\n  location: class Main"
+        }
+      ],
+      "cpuTime": null,
+      "memory": null,
+      "message": null
+    }
+  },
+  "runtime": {
+    "source": "public class Main {\n public static void main(String[] args) {\n  System.out.println(\"before failure\");\n  int zero = 0;\n  System.out.println(1 / zero);\n }\n}",
+    "result": {
+      "status": "runtime-error",
+      "compilationOutput": "\n\n",
+      "runtimeOutput": "before failure\n\nException in thread \"main\" java.lang.ArithmeticException: / by zero\n\tat Main.main(Main.java:5)",
+      "diagnostics": [
+        {
+          "stage": "runtime",
+          "errorType": "java.lang.ArithmeticException",
+          "file": "Main.java",
+          "line": 5,
+          "column": null,
+          "rawMessage": "Exception in thread \"main\" java.lang.ArithmeticException: / by zero\n\tat Main.main(Main.java:5)"
+        }
+      ],
+      "cpuTime": "0.02",
+      "memory": "38152",
+      "message": null
+    }
+  },
+  "null": {
+    "source": "public class Main {\n public static void main(String[] args) {\n  String name = null;\n  System.out.println(name.length());\n }\n}",
+    "result": {
+      "status": "runtime-error",
+      "compilationOutput": "\n\n",
+      "runtimeOutput": "\nException in thread \"main\" java.lang.NullPointerException: Cannot invoke \"String.length()\" because \"<local1>\" is null\n\tat Main.main(Main.java:4)",
+      "diagnostics": [
+        {
+          "stage": "runtime",
+          "errorType": "java.lang.NullPointerException",
+          "file": "Main.java",
+          "line": 4,
+          "column": null,
+          "rawMessage": "Exception in thread \"main\" java.lang.NullPointerException: Cannot invoke \"String.length()\" because \"<local1>\" is null\n\tat Main.main(Main.java:4)"
+        }
+      ],
+      "cpuTime": "0.02",
+      "memory": "37732",
+      "message": null
+    }
+  },
+  "output_literal": {
+    "source": "public class Main {\n public static void main(String[] args) {\n  System.out.println(\"Exception in thread \\\"main\\\" java.lang.ArithmeticException: / by zero\\n\\tat Main.main(Main.java:3)\");\n }\n}",
+    "result": {
+      "status": "success",
+      "compilationOutput": "\n\n",
+      "runtimeOutput": "Exception in thread \"main\" java.lang.ArithmeticException: / by zero\n\tat Main.main(Main.java:3)",
+      "diagnostics": [],
+      "cpuTime": "0.02",
+      "memory": "37576",
+      "message": null
+    }
+  },
+  "types": {
+    "source": "public class Main {\n public static void main(String[] args) {\n  int value = \"text\";\n }\n}",
+    "result": {
+      "status": "compilation-error",
+      "compilationOutput": "\n\nMain.java:3: error: incompatible types: String cannot be converted to int\n  int value = \"text\";\n              ^\n1 error\n",
+      "runtimeOutput": "",
+      "diagnostics": [
+        {
+          "stage": "compilation",
+          "errorType": "Type error",
+          "file": "Main.java",
+          "line": 3,
+          "column": 15,
+          "rawMessage": "Main.java:3: error: incompatible types: String cannot be converted to int\n  int value = \"text\";\n              ^"
+        }
+      ],
+      "cpuTime": null,
+      "memory": null,
+      "message": null
+    }
+  },
+  "tabs": {
+    "source": "public class Main {\n\n // preserved comment\n public static void main(String[] args) {\n\t\tSystem.out.println(\"hello\")\n }\n}",
+    "result": {
+      "status": "compilation-error",
+      "compilationOutput": "\n\nMain.java:5: error: ';' expected\n\t\tSystem.out.println(\"hello\")\n\t\t                           ^\n1 error\n",
+      "runtimeOutput": "",
+      "diagnostics": [
+        {
+          "stage": "compilation",
+          "errorType": "Syntax error",
+          "file": "Main.java",
+          "line": 5,
+          "column": 16,
+          "rawMessage": "Main.java:5: error: ';' expected\n\t\tSystem.out.println(\"hello\")\n\t\t                           ^"
+        }
+      ],
+      "cpuTime": null,
+      "memory": null,
+      "message": null
+    }
+  },
+  "bounds": {
+    "source": "public class Main {\n public static void main(String[] args) {\n  int[] a = {1};\n  System.out.println(a[5]);\n }\n}",
+    "result": {
+      "status": "runtime-error",
+      "compilationOutput": "\n\n",
+      "runtimeOutput": "\nException in thread \"main\" java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 1\n\tat Main.main(Main.java:4)",
+      "diagnostics": [
+        {
+          "stage": "runtime",
+          "errorType": "java.lang.ArrayIndexOutOfBoundsException",
+          "file": "Main.java",
+          "line": 4,
+          "column": null,
+          "rawMessage": "Exception in thread \"main\" java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 1\n\tat Main.main(Main.java:4)"
+        }
+      ],
+      "cpuTime": "0.02",
+      "memory": "37868",
+      "message": null
+    }
+  },
+  "multiple": {
+    "source": "public class Main {\n public static void main(String[] args) {\n  int a = \"x\";\n  int b = \"y\";\n }\n}",
+    "result": {
+      "status": "compilation-error",
+      "compilationOutput": "\n\nMain.java:3: error: incompatible types: String cannot be converted to int\n  int a = \"x\";\n          ^\nMain.java:4: error: incompatible types: String cannot be converted to int\n  int b = \"y\";\n          ^\n2 errors\n",
+      "runtimeOutput": "",
+      "diagnostics": [
+        {
+          "stage": "compilation",
+          "errorType": "Type error",
+          "file": "Main.java",
+          "line": 3,
+          "column": 11,
+          "rawMessage": "Main.java:3: error: incompatible types: String cannot be converted to int\n  int a = \"x\";\n          ^"
+        },
+        {
+          "stage": "compilation",
+          "errorType": "Type error",
+          "file": "Main.java",
+          "line": 4,
+          "column": 11,
+          "rawMessage": "Main.java:4: error: incompatible types: String cannot be converted to int\n  int b = \"y\";\n          ^"
+        }
+      ],
+      "cpuTime": null,
+      "memory": null,
+      "message": null
+    }
+  },
+  "input": {
+    "source": "import java.util.Scanner;\npublic class Main {\n public static void main(String[] args) {\n  Scanner scan = new Scanner(System.in);\n  System.out.println(scan.nextInt() * 2);\n }\n}",
+    "result": {
+      "status": "success",
+      "compilationOutput": "\n\n",
+      "runtimeOutput": "14",
+      "diagnostics": [],
+      "cpuTime": "0.04",
+      "memory": "40508",
+      "message": null
+    }
+  },
+  "multiline": {
+    "source": "public class Main {\n public static void main(String[] args) {\n  int total = 0;\n  for (int i = 1; i <= 5; i++) {\n   total += i;\n  }\n  System.out.println(\n   total\n  );\n }\n}",
+    "result": {
+      "status": "success",
+      "compilationOutput": "\n\n",
+      "runtimeOutput": "15",
+      "diagnostics": [],
+      "cpuTime": "0.02",
+      "memory": "37824",
+      "message": null
+    }
+  }
+}

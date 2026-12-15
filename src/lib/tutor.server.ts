@@ -43,7 +43,8 @@ export function streamTutor(input: z.infer<typeof tutorInputSchema>): Response {
           if (event.type === "response.output_text.delta") { text += event.delta; send({ type: "progress", characters: text.length }); }
           if (event.type === "response.refusal.delta" || event.type === "response.refusal.done") refused = true;
           if (event.type === "response.completed") completed = true;
-          if (event.type === "response.failed" || event.type === "response.incomplete" || event.type === "error") throw new Error("Incomplete generation");
+          // SDK raises GatewayError for failed/error frames; incomplete remains a native event.
+          if (event.type === "response.incomplete") throw new Error("Incomplete generation");
         }
         if (refused) { send({ type: "error", message: "The AI tutor declined this request. Your code and execution results are unchanged." }); return; }
         if (!completed) throw new Error("Generation did not complete");
