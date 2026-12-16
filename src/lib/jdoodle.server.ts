@@ -39,7 +39,7 @@ export async function executeJava(code: string, stdin: string): Promise<Executio
   const execution = await call(false);
   const success = execution.isExecutionSuccess;
   const diagnostics = success === true ? [] : parseRuntimeDiagnostics(execution.output, code);
-  const timeout = /(?:execution|program)\s+(?:timed out|time limit exceeded)|CPU time limit exceeded/i.test(execution.output);
+  const timeout = success !== true && /(?:execution|program)\s+(?:timed out|time limit exceeded)|CPU time limit exceeded/i.test(execution.output);
   const status = diagnostics.length ? "runtime-error" : success === false || execution.error || timeout ? "execution-error" : success === true ? "success" : "execution-error";
   return { status, compilationOutput: compilation.output, runtimeOutput: execution.output, diagnostics,
     cpuTime: execution.cpuTime == null ? null : String(execution.cpuTime), memory: execution.memory == null ? null : String(execution.memory),

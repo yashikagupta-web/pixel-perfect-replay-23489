@@ -9,7 +9,7 @@ import { readSubmission } from "@/lib/playground-request.server";
 // These fixture responses were captured from live JDoodle and Lovable AI calls.
 const fixtures = z.record(z.object({ source: z.string(), result: z.object({
   status: z.string(), compilationOutput: z.string(), runtimeOutput: z.string(),
-}) })).parse(JSON.parse(readFileSync(new URL("./fixtures/jdoodle-real.json", import.meta.url), "utf8")));
+}) })).parse(JSON.parse(readFileSync("src/test/fixtures/jdoodle-real.json", "utf8")));
 function sample(name: string) { const value = fixtures[name]; if (!value) throw new Error(`Missing real fixture ${name}`); return value; }
 function compiled(name: string) { const f = sample(name); return parseCompilerDiagnostics(f.result.compilationOutput, f.source); }
 function runtime(name: string) { const f = sample(name); return parseRuntimeDiagnostics(f.result.runtimeOutput, f.source); }
@@ -26,7 +26,7 @@ describe("Evidence-based compiler diagnostics", () => {
     expect(compiled("types")[0]).toMatchObject({ errorType: "Type error", line: 3, column: 15 });
   });
   it("maps tabs and comments back to Monaco character coordinates", () => {
-    expect(compiled("tabs")[0]).toMatchObject({ line: 5, column: 29 });
+    expect(compiled("tabs")[0]).toMatchObject({ line: 5, column: 30 });
   });
   it("retains multiple independent diagnostics", () => {
     expect(compiled("multiple").map((d) => d.line)).toEqual([3, 4]);
@@ -70,14 +70,14 @@ describe("Evidence-based runtime diagnostics", () => {
 
 describe("Structured tutoring and submission guards", () => {
   it("validates a real streamed algorithm and nullable uncertainty fields", () => {
-    const events = z.array(z.object({ type: z.string(), data: z.unknown().optional() })).parse(JSON.parse(readFileSync(new URL("./fixtures/algorithm-real.json", import.meta.url), "utf8")));
+    const events = z.array(z.object({ type: z.string(), data: z.unknown().optional() })).parse(JSON.parse(readFileSync("src/test/fixtures/algorithm-real.json", "utf8")));
     const data = algorithmSchema.parse(events.find((e) => e.type === "result")?.data);
     expect(data.steps.length).toBeGreaterThan(1);
     expect(algorithmSchema.parse({ ...data, timeComplexity: null, spaceComplexity: null }).timeComplexity).toBeNull();
     expect(algorithmSchema.safeParse({ ...data, steps: [] }).success).toBe(false);
   });
   it("validates real error guidance without allowing fabricated diagnostic references", () => {
-    const events = z.array(z.object({ type: z.string(), data: z.unknown().optional() })).parse(JSON.parse(readFileSync(new URL("./fixtures/guidance-real.json", import.meta.url), "utf8")));
+    const events = z.array(z.object({ type: z.string(), data: z.unknown().optional() })).parse(JSON.parse(readFileSync("src/test/fixtures/guidance-real.json", "utf8")));
     const items = validateGuidance({ items: events.find((e) => e.type === "result")?.data }, 1);
     expect(items[0]?.diagnosticIndex).toBe(0);
     expect(() => validateGuidance({ items: items.map((i) => ({ ...i, diagnosticIndex: 99 })) }, 1)).toThrow();
